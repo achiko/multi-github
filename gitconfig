@@ -1,0 +1,18 @@
+[credential]
+    helper =
+    helper = /usr/local/share/gcm-core/git-credential-manager
+
+[credential "https://dev.azure.com"]
+    useHttpPath = true
+
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+
+[includeIf "gitdir:~/code/personal/"]
+    path = ~/.gitconfig-personal
+
+[includeIf "gitdir:~/code/company/"]
+    path = ~/.gitconfig-company
